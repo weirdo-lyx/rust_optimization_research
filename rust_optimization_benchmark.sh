@@ -54,7 +54,8 @@ run_benchmark() {
     cargo clean $target
     
     # 构建项目
-    if cargo build --release $target 2>/dev/null; then
+    echo "开始编译 $benchmark，优化级别 $opt_level..."
+    if cargo build --release $target; then
         local end_time=$(date +%s.%N)
         local compile_time=$(echo "$end_time - $start_time" | bc -l)
         
@@ -66,7 +67,7 @@ run_benchmark() {
         if [ "$benchmark" = "ripgrep-14.1.1" ]; then
             binary_name="rg"
         elif [ "$benchmark" = "tokio-webpush-simple" ]; then
-            binary_name="tokio-webpush-simple"
+            binary_name="webpush-server"
         elif [ "$benchmark" = "serde-1.0.219" ] || [ "$benchmark" = "stm32f4-0.15.1" ]; then
             # 这些是库项目，没有二进制输出
             echo "$benchmark,$opt_level,$compile_time,0" >> "$RESULTS_FILE"
