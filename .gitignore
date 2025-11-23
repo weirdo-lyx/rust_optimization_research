@@ -1,0 +1,28 @@
+# 测试结果
+benchmark_results_*.csv
+
+# 临时文件
+tmp/
+temp/
+
+# 日志文件
+*.log
+
+# 编译产物
+benchmarks/*/target/
+benchmarks/*/.cargo/
+
+# 操作系统生成的文件
+.DS_Store
+Thumbs.db
+
+# 编辑器文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 备份文件
+*.bak
+*.backup
